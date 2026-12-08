@@ -3,96 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Proyek pembelajaran portofolio web interaktif pertemuan 14.">
-  <title>Portofolio Interaktif | Pertemuan 14</title>
+  <meta name="description" content="Mahakarya — Katalog Karya Mahasiswa (Studi Kasus D) untuk Proyek Akhir Pengantar TI dan TIK.">
+  <title>Mahakarya | Katalog Karya Mahasiswa</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#beranda">Ruang Karya</a>
-      <nav aria-label="Navigasi utama">
-        <a href="#proyek">Proyek</a>
-        <a href="#kontak">Kontak</a>
-      </nav>
-      <button id="temaBtn" type="button" aria-pressed="false">Mode gelap</button>
+    <div class="container nav-wrap">
+      <div class="nav-pill">
+        <a class="brand" href="#beranda">Mahakarya</a>
+        <nav aria-label="Navigasi utama">
+          <a href="#katalog">Katalog</a>
+          <a href="#anggota">Anggota</a>
+          <a href="#masukan">Masukan</a>
+        </nav>
+      </div>
+      <button id="temaBtn" class="theme-circle" type="button" aria-pressed="false" aria-label="Aktifkan mode gelap" title="Ubah mode tema">
+        <span id="temaIcon" aria-hidden="true">&#9789;</span>
+      </button>
     </div>
   </header>
 
   <main class="container" id="beranda">
-    <section class="hero" aria-labelledby="judul">
-      <div class="hero-copy">
-        <p class="eyebrow">PORTOFOLIO MAHASISWA D4</p>
-        <h1 id="judul">Halo, saya Raka.</h1>
-        <p class="intro">Saya belajar merancang antarmuka web yang jelas, responsif, dan mudah digunakan.</p>
-        <a class="primary-link" href="#proyek">Jelajahi proyek</a>
+    <!-- Hero Banner -->
+    <section class="hero-card" aria-labelledby="judulHero">
+      <div class="hero-left">
+        <h1 id="judulHero">MAHAKARYA</h1>
+        <p class="hero-desc">
+          Mahasiswa Berkarya. Karya mahasiswa sering tersebar di banyak tempat sehingga sulit ditemukan kembali.
+          Katalog ini mengumpulkan contoh karya dalam satu halaman yang bisa disaring berdasarkan kategori dan
+          dicari dengan kata kunci.
+        </p>
+        <a class="hero-btn" href="#katalog">Jelajahi Katalog</a>
+        <p class="hero-sub">
+          Dari ide menjadi karya.<br>
+          Temukan perspektif baru dari kreator kampus.
+        </p>
       </div>
-      <div class="hero-art" aria-hidden="true"><span>&lt;/&gt;</span><small>HTML + CSS + JS</small></div>
+
+      <aside class="hero-right" aria-label="Sorotan ruang kreasi">
+        <p class="hero-tag">RUANG KREASI / 01</p>
+        <p class="hero-highlight">IDE BESAR.<br>KARYA NYATA.</p>
+        <p class="hero-note">Eksplorasi desain, teknologi, dan cerita dari mahasiswa.</p>
+        <p class="hero-foot">PORTOFOLIO KAMPUS · DEMO</p>
+      </aside>
     </section>
 
-    <section id="proyek" class="section-block" aria-labelledby="judulProyek">
-      <div class="section-heading">
+    <!-- Katalog Karya -->
+    <section id="katalog" class="section-block" aria-labelledby="judulKatalog">
+      <div class="katalog-top">
         <div>
-          <p class="eyebrow">HASIL LATIHAN</p>
-          <h2 id="judulProyek">Proyek pilihan</h2>
+          <h2 id="judulKatalog">Karya Pilihan Mahasiswa</h2>
+          <p class="section-sub">Koleksi eksplorasi mahasiswa · Konten contoh</p>
         </div>
-        <div class="filter-control">
-          <label for="filterProyek">Tampilkan kategori</label>
-          <select id="filterProyek">
-            <option value="semua">Semua proyek</option>
-            <option value="web">Website</option>
-            <option value="data">Data</option>
-          </select>
+
+        <div class="filter-group" role="search" aria-label="Filter dan pencarian karya">
+          <div class="filter-item">
+            <label for="filterKategori">Tampilan Kategori</label>
+            <select id="filterKategori" class="pill-input">
+              <option value="semua">Semua Kategori</option>
+              <option value="Desain UI/UX">Desain UI/UX</option>
+              <option value="Poster">Poster</option>
+              <option value="Video">Video</option>
+              <option value="Website">Website</option>
+              <option value="Branding">Branding</option>
+              <option value="Ilustrasi">Ilustrasi</option>
+            </select>
+            <span id="infoKategori" class="helper-text">Semua Kategori</span>
+          </div>
+
+          <div class="filter-item">
+            <label for="cariKarya">Cari Kata Kunci</label>
+            <input id="cariKarya" class="pill-input" type="search" autocomplete="off" placeholder="Contoh : Video, Poster">
+            <span id="infoCari" class="helper-text">Belum ada kata kunci</span>
+          </div>
         </div>
       </div>
 
-      <p id="statusFilter" class="status-filter" aria-live="polite">Menampilkan 3 proyek.</p>
+      <p id="statusFilter" class="status-filter" aria-live="polite">
+        Menampilkan 6 dari 6 karya (data simulasi).
+      </p>
 
-      <div class="project-grid">
-        <article class="project" data-kategori="web">
-          <span class="category">WEBSITE</span>
-          <h3>Portal kegiatan kampus</h3>
-          <p>Halaman informasi organisasi dan agenda mahasiswa.</p>
-          <span class="project-no">01</span>
-        </article>
-        <article class="project" data-kategori="data">
-          <span class="category">DATA</span>
-          <h3>Ringkasan inventaris lab</h3>
-          <p>Contoh tampilan rekap jumlah perangkat komputer.</p>
-          <span class="project-no">02</span>
-        </article>
-        <article class="project" data-kategori="web">
-          <span class="category">WEBSITE</span>
-          <h3>Profil komunitas belajar</h3>
-          <p>Website sederhana untuk berbagi materi dan pengumuman.</p>
-          <span class="project-no">03</span>
-        </article>
+      <div id="katalogGrid" class="project-grid"></div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p class="empty-title">Tidak ada hasil</p>
+        <p class="empty-desc">Tidak ada karya yang cocok dengan kategori atau kata kunci tersebut.</p>
+        <button id="emptyResetBtn" type="button" class="reset-btn">Reset pencarian</button>
       </div>
     </section>
 
-    <section id="kontak" class="section-block contact" aria-labelledby="judulKontak">
-      <div>
-        <p class="eyebrow">SIMULASI FORMULIR</p>
-        <h2 id="judulKontak">Kirim pesan latihan</h2>
-        <p>Formulir ini hanya menampilkan konfirmasi di browser. Pesan tidak dikirim ke server atau disimpan.</p>
+    <!-- Kartu Anggota Kelompok -->
+    <section id="anggota" class="section-block" aria-labelledby="judulAnggota">
+      <p class="eyebrow">Tim Pengembang</p>
+      <h2 id="judulAnggota">Kartu Anggota Kelompok</h2>
+      <p class="section-sub anggota-sub">
+        Setiap anggota bertanggung jawab atas satu bagian, tetapi seluruh anggota memahami alur aplikasi secara keseluruhan.
+      </p>
+
+      <div id="anggotaGrid" class="member-grid"></div>
+    </section>
+
+    <!-- Formulir Masukan -->
+    <section id="masukan" class="section-block" aria-labelledby="judulMasukan">
+      <div class="feedback-card">
+        <div class="feedback-header">
+          <div class="feedback-copy">
+            <h2 id="judulMasukan">Formulir masukan</h2>
+            <p>
+              Sampaikan saran untuk katalog ini. Formulir hanya memeriksa isian dan menampilkan konfirmasi di browser —
+              masukan <strong>tidak dikirim ke server dan tidak disimpan.</strong>
+            </p>
+          </div>
+          <button id="bukaFormBtn" class="feedback-cta" type="button" aria-expanded="false" aria-controls="masukanForm">
+            <span class="cta-title">Buka formulir</span>
+            <span class="cta-sub">Klik untuk simulasi masukan</span>
+          </button>
+        </div>
+
+        <form id="masukanForm" class="feedback-form" hidden>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="nama">Nama <span aria-hidden="true">*</span></label>
+              <input id="nama" name="nama" type="text" autocomplete="off" minlength="3" required placeholder="Minimal 3 karakter">
+            </div>
+            <div class="form-field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="off" required placeholder="nama@contoh.test">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="karyaTujuan">Karya yang Dinilai <span aria-hidden="true">*</span></label>
+            <select id="karyaTujuan" name="karyaTujuan" required>
+              <option value="">-- Pilih karya --</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="pesan">Masukan / Saran <span aria-hidden="true">*</span></label>
+            <textarea id="pesan" name="pesan" rows="3" minlength="10" required placeholder="Tuliskan masukan minimal 10 karakter"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="submit-btn" type="submit">Periksa dan kirim</button>
+            <p id="statusForm" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
-      <form id="kontakForm">
-        <label for="nama">Nama <span aria-hidden="true">*</span></label>
-        <input id="nama" name="nama" type="text" autocomplete="off" minlength="3" required placeholder="Minimal 3 karakter">
-
-        <label for="email">Email <span aria-hidden="true">*</span></label>
-        <input id="email" name="email" type="email" autocomplete="off" required placeholder="nama@contoh.test">
-
-        <label for="pesan">Pesan <span aria-hidden="true">*</span></label>
-        <textarea id="pesan" name="pesan" rows="3" minlength="10" required placeholder="Tuliskan minimal 10 karakter"></textarea>
-
-        <button class="submit-btn" type="submit">Periksa dan kirim</button>
-        <p id="statusForm" role="status" aria-live="polite"></p>
-      </form>
     </section>
   </main>
 
-  <footer class="footer">Latihan Pengantar TIK Pertemuan 14 • PNJ JTIK</footer>
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="dialogJudul">
+    <div id="dialogBanner" class="dialog-banner">
+      <div>
+        <span id="dialogTopMeta" class="dialog-top-meta"></span>
+        <h3 id="dialogJudul"></h3>
+      </div>
+      <button id="tutupDialogBtn" type="button" class="close-btn" aria-label="Tutup detail karya">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p id="dialogKategori" class="dialog-kat"></p>
+      <p id="dialogDeskripsi" class="dialog-desc"></p>
+      <div id="dialogTeknologi" class="dialog-tags"></div>
+      <p class="dialog-note">Catatan: Informasi ini merupakan data simulasi untuk demonstrasi katalog Mahakarya.</p>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    Mahakarya • Katalog Karya Mahasiswa (Studi Kasus D) • Data Simulasi Pengantar TI &amp; TIK
+  </footer>
 </body>
 </html>
